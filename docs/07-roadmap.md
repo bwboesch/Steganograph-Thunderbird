@@ -11,10 +11,15 @@
 - `imaging.ts` (OffscreenCanvas, 50-MP-Grenze, optionales Herunterskalieren).
 - `bun run package` erzeugt das XPI.
 - **Geprüft:** Typecheck, `bun run test` (7/7), Build ohne `eval`/Inline-Skripte,
-  Selbsttest im Browser (Chromium) 10/10.
-- **Noch nicht geprüft:** Laden in einem echten Thunderbird (hier nicht
-  installiert) sowie die Mail-API-Aufrufe und die Gecko-spezifische Bildverarbeitung.
-  → Erste Aufgabe vor M1.
+  Selbsttest im Browser (Chromium) 10/10 und **`bun run smoke` in Thunderbird
+  161 (headless, Wegwerf-Profil): alle Schritte bestanden.** Das umfasst:
+  Bildverarbeitung in Gecko, `compose.beginNew`/`listAttachments`/`getAttachmentFile`
+  mit Selbsttest am echten Anhang, `messages.import`/`listAttachments`/
+  `getAttachmentFile` mit `probeAny` und `decodeAny` auf einer präparierten Mail,
+  `messageDisplay.open`/`getDisplayedMessages` sowie das Laden beider
+  Popup-Seiten unter der Erweiterungs-CSP.
+- **Nicht automatisiert:** echte Klicks auf die Toolbar-Buttons (Popup-Kontext).
+  Ein kurzer manueller Test in der eigenen Thunderbird-Installation lohnt sich vor M1.
 
 ### M1 – Verstecken (MVP)
 - Kontextmenü `compose_attachments` → Popup → `encode()` (nur **Lossless**) →
@@ -73,7 +78,7 @@ Kachelraster. Sie sind Teil des Formats; jede Änderung braucht eine neue Versio
 |---|---|---|
 | 1 | Liefert `messages.listAttachments` **Inline-Bilder** (eingefügt in HTML-Mails)? | In Thunderbird testen. Sonst `messages.getFull` und den MIME-Baum durchlaufen. |
 | 2 | Kann man **eingefügte Inline-Bilder** im Verfassen-Fenster erreichen? Sie sind keine `ComposeAttachment`s, sondern stecken im HTML-Body (`compose.getComposeDetails().body`, `data:`- oder `cid:`-URLs). | Testen. Für den MVP nur echte Anhänge unterstützen. |
-| 3 | Funktioniert `composeAction.openPopup()` aus `menus.onClicked` in der Ziel-ESR? | Testen, sonst `windows.create({type:"popup"})`. |
+| 3 | Funktioniert `composeAction.openPopup()` aus `menus.onClicked` in der Ziel-ESR? (Mit M1 in den Smoke-Test aufnehmen.) | Testen, sonst `windows.create({type:"popup"})`. |
 | 4 | Verhalten bei **OpenPGP/S/MIME**-verschlüsselten Mails? | Testen und dokumentieren. |
 | 5 | Wie viel CPU kostet der Auto-Scan bei großen Bildern (Header lesen braucht das ganze `ImageData`)? | Messen. Eventuell nur Bilder unter X MP automatisch scannen. |
 | 6 | Erhalten verbreitete Webmailer (Gmail, Outlook.com, GMX, web.de) den heruntergeladenen Anhang byteexakt? | Mail an Testkonten senden, Anhang herunterladen, Hash vergleichen. Ergebnis in [01](01-konzept.md) eintragen. |

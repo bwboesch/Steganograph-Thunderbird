@@ -70,6 +70,7 @@ Mails per „Als Entwurf speichern“ und Kopieren landen ohne Versand in Ordner
 | **Engine** | Liegt im Hauptrepo: `bun run test` (63/63, inkl. `probe*`, `probeAny`, `decodeAny`, Fehlercodes). Bei einem Submodule-Update dort laufen lassen. |
 | **`modes.ts`, Fehler-Mapping** | Headless mit Bun: jeder `StegoError.code` wird auf einen übersetzten Text abgebildet. Die Erkennung selbst (`probeAny`) ist bereits in der Engine getestet. |
 | **`imaging.ts`** | Braucht `OffscreenCanvas`, das Bun nicht hat. Nur in Thunderbird bzw. Playwright-Firefox testen, oder die Schnittstelle so schneiden, dass die Logik ohne Canvas testbar ist. |
+| **Thunderbird (automatisch)** | `bun run smoke`: baut `dist-smoke/` (Release-Build plus `src/smoke/smoketest.ts` als Hintergrund und Test-Berechtigungen), legt in `.cache/tb-smoke-profile` ein frisches Profil mit lokalem Konto an, lädt das unsignierte Add-on, startet Thunderbird `--headless` und wertet die `[SMOKE]`-Zeilen auf stdout aus. Binary über `THUNDERBIRD_BIN`, sonst automatisch gesucht (Snap: direkt `/snap/thunderbird/current/usr/lib/thunderbird/thunderbird`). Das echte Profil bleibt unberührt. |
 | **Interop** | In Thunderbird verstecken, in der PWA auslesen, und umgekehrt. Pro Modus einmal. **Pflicht vor jedem Release.** |
 | **Mailweg** | Mail an sich selbst über einen echten Server senden, empfangen und auslesen. Zusätzlich: Empfang auf iPhone, Weiterleitung mit „Mittel“, zurück an Thunderbird. Nur Resize-robust sollte das überstehen. |
 

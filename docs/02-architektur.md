@@ -48,8 +48,10 @@ Steganograph-Thunderbird/
 │  ├─ compose/popup.{html,ts} # M0: Bildanhänge + Selbsttest; ➕ M1: Verstecken
 │  ├─ display/popup.{html,ts} # M0: Bildanhänge + probeAny; ➕ M2: Auslesen
 │  ├─ ➕ options/
-│  └─ dev/selftest.{html,ts}  # nur Dev-Server, nicht im Build
+│  ├─ dev/selftest.{html,ts}  # nur Dev-Server, nicht im Build
+│  └─ smoke/                  # nur Smoke-Build: Test-Hintergrund + zusätzliche API-Typen
 ├─ scripts/package.ts         # dist/ → .xpi (prüft Version package.json = manifest.json)
+├─ scripts/tb-smoketest.ts    # bun run smoke: headless Thunderbird mit Wegwerf-Profil
 ├─ test/imaging.test.ts       # bun test: reine Funktionen + Engine-Alias
 └─ docs/
 ```

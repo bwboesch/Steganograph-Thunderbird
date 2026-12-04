@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "build": "tsc --noEmit && vite build",
     "package": "bun run build && bun run scripts/package.ts",
-    "test": "bun test ./test"
+    "test": "bun test ./test",
+    "smoke": "bun run scripts/tb-smoketest.ts"
   },
   "devDependencies": {
     "@types/bun": "^1.1.14",

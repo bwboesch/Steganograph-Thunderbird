@@ -22,7 +22,10 @@ const stripCrossorigin = (): Plugin => ({
   transformIndexHtml: (html) => html.replace(/ crossorigin(?=[\s>])/g, ""),
 });
 
-export default defineConfig({
+// `vite build --mode smoke` (bun run smoke) builds into dist-smoke/ with an
+// extra background entry that drives the real Mail APIs; see src/smoke/ and
+// scripts/tb-smoketest.ts. The release build never contains it.
+export default defineConfig(({ mode }) => ({
   plugins: [stripCrossorigin()],
   root: r("./src"),
   publicDir: r("./public"),
@@ -40,7 +43,7 @@ export default defineConfig({
     strictPort: true,
   },
   build: {
-    outDir: r("./dist"),
+    outDir: r(mode === "smoke" ? "./dist-smoke" : "./dist"),
     emptyOutDir: true,
     target: "firefox128",
     minify: false,
@@ -52,6 +55,7 @@ export default defineConfig({
         background: r("./src/background.ts"),
         compose: r("./src/compose/popup.html"),
         display: r("./src/display/popup.html"),
+        ...(mode === "smoke" ? { smoke: r("./src/smoke/smoketest.ts") } : {}),
       },
       output: {
         entryFileNames: "[name].js",
@@ -60,4 +64,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

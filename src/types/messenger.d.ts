@@ -1,8 +1,8 @@
 // messenger.d.ts — hand-written types for the slice of the Thunderbird
 // MailExtension API this add-on uses. Deliberately narrow: only what the code
-// calls. Written from memory of the MV3 API (128 ESR) and NOT yet verified
-// against https://webextension-api.thunderbird.net/ — check each entry there
-// (and in a real Thunderbird) before relying on it. Keep entries minimal.
+// calls. Every function here is exercised by `bun run smoke` against a real
+// Thunderbird (last run: 161.0, MV3). New entries: look them up in
+// https://webextension-api.thunderbird.net/ and add them to the smoke test.
 
 declare namespace messenger {
   namespace runtime {
@@ -14,10 +14,6 @@ declare namespace messenger {
       addListener(cb: (details: InstalledDetails) => void): void;
     };
     function getManifest(): { version: string; name: string };
-  }
-
-  namespace i18n {
-    function getMessage(name: string, substitutions?: string | string[]): string;
   }
 
   namespace tabs {
@@ -39,11 +35,6 @@ declare namespace messenger {
     }
     function listAttachments(tabId: number): Promise<ComposeAttachment[]>;
     function getAttachmentFile(attachmentId: number): Promise<File>;
-    function updateAttachment(
-      tabId: number,
-      attachmentId: number,
-      attachment: { file?: File; name?: string },
-    ): Promise<ComposeAttachment>;
   }
 
   namespace messages {

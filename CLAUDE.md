@@ -7,7 +7,8 @@ wo das Projekt steht.
 ## Befehle
 
 `bun run test` · `bun run typecheck` · `bun run build` · `bun run package` (→ .xpi) ·
-`bun run dev` (→ http://localhost:5180/dev/selftest.html). Klonen mit
+`bun run dev` (→ http://localhost:5180/dev/selftest.html) · `bun run smoke`
+(headless Thunderbird mit Wegwerf-Profil; vor jedem Commit, der Mail-APIs berührt). Klonen mit
 `--recurse-submodules`; Engine-Update: `git -C vendor/Steganograph pull` und dann den
 Submodule-Pointer committen.
 
@@ -24,7 +25,7 @@ Submodule-Pointer committen.
 - **Sicherheit** (Details in `docs/05-sicherheit.md`): keine Passwörter speichern
   oder per `sendMessage` verschicken, versteckten Text nur per `textContent`
   rendern, keine Netzwerkzugriffe und keine Host-Berechtigungen.
-- Mail-APIs vor der Benutzung in <https://webextension-api.thunderbird.net/>
-  (passende ESR, MV3) nachschlagen. Die API-Tabelle in `docs/03` ist nicht
-  vollständig verifiziert.
+- Neue Mail-APIs in <https://webextension-api.thunderbird.net/> (MV3) nachschlagen,
+  in `src/types/messenger.d.ts` typisieren und in `src/smoke/smoketest.ts` mit
+  echten Daten aufrufen. `bun run smoke` ist der Nachweis, nicht die Doku.
 - Build nicht minifizieren (ATN-Quellcode-Review).

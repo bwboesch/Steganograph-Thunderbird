@@ -21,6 +21,7 @@ bun run test       # Hilfsfunktionen + Engine-Alias (headless)
 bun run build      # → dist/
 bun run package    # → steganograph-thunderbird-<version>.xpi
 bun run dev        # http://localhost:5180/dev/selftest.html – Selbsttest im Browser
+bun run smoke      # echter Thunderbird, headless, Wegwerf-Profil: alle Mail-APIs
 ```
 
 In Thunderbird: ☰ → Add-ons und Themes → Zahnrad → *Add-ons debuggen* →

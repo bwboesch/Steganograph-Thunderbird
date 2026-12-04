@@ -5,9 +5,9 @@ Referenz: <https://webextension-api.thunderbird.net/> (Versionen wählbar:
 Allgemeine Einführung: <https://developer.thunderbird.net/add-ons/>.
 Beispiele: <https://github.com/thunderbird/webext-examples>.
 
-> ⚠️ Die Versionsangaben unten stammen aus dem Gedächtnis, nicht aus der
-> geprüften Doku. **Vor der Implementierung jede API in der Referenz für die
-> Ziel-ESR nachschlagen.** Abweichungen bitte hier korrigieren.
+> ⚠️ Die Versionsangaben in den Tabellen stammen aus dem Gedächtnis. Was davon
+> tatsächlich läuft, belegt der Abschnitt **„Verifiziert“** unten (`bun run smoke`).
+> Neue APIs vor der Nutzung in der Referenz nachschlagen und in den Smoke-Test aufnehmen.
 
 ## Zielversion
 
@@ -93,6 +93,23 @@ Siehe [`../public/manifest.json`](../public/manifest.json). Kernpunkte:
 Die `id` muss stabil bleiben. Nach der ersten ATN-Veröffentlichung ist sie
 nicht mehr änderbar, also z. B. `steganograph@boesch.dev` oder eine
 UUID-Form `{…}` festlegen.
+
+## Verifiziert (Smoke-Test, Thunderbird 161, MV3)
+
+`bun run smoke` startet einen echten Thunderbird headless mit Wegwerf-Profil und
+ruft diese APIs mit echten Daten auf:
+
+| API | Beobachtung |
+|---|---|
+| `compose.beginNew({attachments:[{file,name}]})` | Anhang erscheint asynchron, kurz pollen |
+| `compose.listAttachments` | `[{id, name, size}]`, kein MIME-Typ |
+| `compose.getAttachmentFile` | `File` **mit** `type` (z. B. `image/png`) |
+| `tabs.query` im Verfassen-Fenster | `type: "messageCompose"` |
+| `messages.listAttachments` | zusätzlich `contentDisposition`, `headers`, `type: "normal"`; `partName` z. B. `"1.2"` |
+| `messages.getAttachmentFile(id, partName)` | `File`, byteexakt (LSB-Nachricht bleibt lesbar) |
+| `messageDisplay.getDisplayedMessages` | gibt in MV3 eine **MessageList** `{messages: [...]}` zurück, kein Array |
+| `messageDisplay.open({messageId, location:"tab"})` | funktioniert headless |
+| Nur im Test: `accounts.list`, `folders.create`, `messages.import` | brauchen `accountsRead`, `accountsFolders`, `messagesImport`; nur im Smoke-Manifest |
 
 ## Fallstricke (bekannt bzw. zu erwarten)
 
