@@ -1,0 +1,5 @@
+node_modules/
+dist/
+*.xpi
+*-src.zip
+.DS_Store
