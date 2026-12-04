@@ -8,8 +8,26 @@ Sie verwendet die **Engine** der PWA [Steganograph](https://github.com/bwboesch/
 (`src/engine/`) unverändert. Bilder sind deshalb **in beide Richtungen kompatibel**:
 Ein in Thunderbird erzeugtes Bild lässt sich in der Web-App auslesen und umgekehrt.
 
-> **Status:** Konzept/Doku. Es gibt noch keinen Code. Dieser Ordner enthält alles,
-> was man zum Bauen der Erweiterung wissen muss.
+> **Status:** M0 (Gerüst) steht: Build, Manifest, zwei Popups mit Selbsttest.
+> Verstecken und Auslesen mit eigener Nachricht folgen in M1/M2
+> (siehe [Roadmap](docs/07-roadmap.md)).
+
+## Schnellstart
+
+```bash
+git clone --recurse-submodules git@github.com:bwboesch/Steganograph-Thunderbird.git
+bun install
+bun run test       # Hilfsfunktionen + Engine-Alias (headless)
+bun run build      # → dist/
+bun run package    # → steganograph-thunderbird-<version>.xpi
+bun run dev        # http://localhost:5180/dev/selftest.html – Selbsttest im Browser
+```
+
+In Thunderbird: ☰ → Add-ons und Themes → Zahnrad → *Add-ons debuggen* →
+*Temporäres Add-on laden…* → `dist/manifest.json`. Danach im Verfassen-Fenster
+ein Bild anhängen und über den Steganograph-Button den **Selbsttest** starten.
+Bei einer empfangenen Mail mit Bildanhang zeigt der Button in der Kopfzeile, ob
+ein Bild eine versteckte Nachricht trägt.
 
 ## Kurz: was sie können soll
 
@@ -34,7 +52,7 @@ Ein in Thunderbird erzeugtes Bild lässt sich in der Web-App auslesen und umgeke
 | [docs/05-sicherheit.md](docs/05-sicherheit.md) | Bedrohungsmodell, Passwort-Umgang, was die Erweiterung *nicht* schützt |
 | [docs/06-build-test-release.md](docs/06-build-test-release.md) | Toolchain, Laden in Thunderbird, Tests, Veröffentlichung auf ATN |
 | [docs/07-roadmap.md](docs/07-roadmap.md) | Meilensteine, offene Fragen, nötige Änderungen an der Engine |
-| [manifest.example.json](manifest.example.json) | Manifest-Entwurf (MV3) als Startpunkt |
+| [public/manifest.json](public/manifest.json) | Manifest (MV3) |
 | [CLAUDE.md](CLAUDE.md) | Arbeitsregeln für Coding-Sessions in diesem Repo |
 
 ## Lizenz

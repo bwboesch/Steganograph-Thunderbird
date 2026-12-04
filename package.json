@@ -1,0 +1,20 @@
+{
+  "name": "steganograph-thunderbird",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Thunderbird MailExtension that hides (optionally encrypted) messages inside image attachments, using the Steganograph engine.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "package": "bun run build && bun run scripts/package.ts",
+    "test": "bun test ./test"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.1.14",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.10"
+  }
+}

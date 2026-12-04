@@ -1,0 +1,3 @@
+[submodule "vendor/Steganograph"]
+	path = vendor/Steganograph
+	url = https://github.com/bwboesch/Steganograph

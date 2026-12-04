@@ -22,28 +22,35 @@
 └───────────────────────────────────────────────────────────────────┘
 ```
 
-## Vorgeschlagene Ordnerstruktur
+## Ordnerstruktur
+
+Stand M0. Mit ➕ markierte Einträge kommen in späteren Meilensteinen dazu.
 
 ```
 Steganograph-Thunderbird/
-├─ manifest.json              # aus manifest.example.json
-├─ package.json               # Bun + Vite + TypeScript, wie im Hauptprojekt
-├─ vite.config.ts             # mehrere Einstiegspunkte, Alias @engine
-├─ vendor/Steganograph/       # git submodule, auf einen Commit gepinnt (siehe unten)
+├─ package.json               # Bun + Vite + TypeScript
+├─ vite.config.ts             # Root = src/, Alias @engine, kein Minify, crossorigin entfernt
+├─ tsconfig.json              # paths: @engine → vendor/Steganograph/src/engine
+├─ vendor/Steganograph/       # git submodule, auf einen Commit gepinnt
+├─ public/                    # wird unverändert nach dist/ kopiert
+│  ├─ manifest.json
+│  ├─ _locales/{de,en}/messages.json
+│  └─ icons/icon-{16,32,64,128}.png
 ├─ src/
-│  ├─ background.ts           # Menüs registrieren, Events, Anhänge scannen
+│  ├─ background.ts           # Event-Page (M0: nur onInstalled-Log)
+│  ├─ types/messenger.d.ts    # schmale, handgeschriebene Typen der Mail-APIs
 │  ├─ shared/
-│  │  ├─ imaging.ts           # File/Blob → ImageData, ImageData → PNG/JPEG-Blob
-│  │  ├─ modes.ts             # Mode-Typ, Kapazität je Modus, Dateiendung, MIME
-│  │  └─ i18n.ts              # Hilfsfunktion um messenger.i18n.getMessage
-│  ├─ compose/
-│  │  ├─ popup.html           # Formular: Text, Passwort, Modus, Skalierung
-│  │  └─ popup.ts
-│  └─ display/
-│     ├─ popup.html           # Anhangsliste, Passwortfeld, Ergebnis
-│     └─ popup.ts
-├─ _locales/{de,en}/messages.json
-├─ icons/                     # 16/32/64 px; aus public/ des Hauptprojekts ableiten
+│  │  ├─ imaging.ts           # File/Blob ⇄ ImageData (OffscreenCanvas), Skalierung, Dateinamen
+│  │  ├─ selftest.ts          # M0: Roundtrip Engine + Imaging (Lossless/PNG, Robust/JPEG)
+│  │  ├─ report.ts            # DOM-Helfer (nur textContent), Ergebnisanzeige
+│  │  ├─ popup.css            # Farben als Tokens, hell/dunkel
+│  │  └─ ➕ modes.ts, i18n.ts
+│  ├─ compose/popup.{html,ts} # M0: Bildanhänge + Selbsttest; ➕ M1: Verstecken
+│  ├─ display/popup.{html,ts} # M0: Bildanhänge + probeAny; ➕ M2: Auslesen
+│  ├─ ➕ options/
+│  └─ dev/selftest.{html,ts}  # nur Dev-Server, nicht im Build
+├─ scripts/package.ts         # dist/ → .xpi (prüft Version package.json = manifest.json)
+├─ test/imaging.test.ts       # bun test: reine Funktionen + Engine-Alias
 └─ docs/
 ```
 

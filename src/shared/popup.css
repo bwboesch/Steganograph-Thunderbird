@@ -1,0 +1,161 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --fg: #1b1f27;
+  --muted: #5d6675;
+  --border: #d9dde5;
+  --accent: #5a3fd6;
+  --ok: #1f7a3d;
+  --error: #b42318;
+  --surface: #f5f6f9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14171f;
+    --fg: #e6e9ef;
+    --muted: #9aa3b2;
+    --border: #2c3240;
+    --accent: #a593ff;
+    --ok: #5fd08a;
+    --error: #ff8a80;
+    --surface: #1c2029;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 12px 14px 14px;
+  width: 380px;
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font: 13px/1.45 system-ui, sans-serif;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+.lead {
+  margin: 0 0 10px;
+  color: var(--muted);
+}
+
+.attachments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.attachment {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.attachment__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.attachment__meta {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.attachment__action {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.attachment .report {
+  grid-column: 1 / -1;
+}
+
+button {
+  font: inherit;
+  padding: 4px 10px;
+  border-radius: 5px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.status {
+  margin: 8px 0 4px;
+}
+
+.status--ok {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.status--error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.empty {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 16px 1fr auto;
+  gap: 0 6px;
+}
+
+.step--ok .step__mark {
+  color: var(--ok);
+}
+
+.step--fail .step__mark,
+.step__detail {
+  color: var(--error);
+}
+
+.step__ms {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.step__detail {
+  grid-column: 2 / -1;
+  word-break: break-word;
+}
+
+.footer {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}

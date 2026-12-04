@@ -2,10 +2,19 @@
 
 ## Meilensteine
 
-### M0 – Gerüst (½ Tag)
-- Repo anlegen, Submodule `vendor/Steganograph`, Bun, Vite, TS, `manifest.json`.
-- Leere Popups. Das Add-on lässt sich temporär in Thunderbird laden.
-- `imaging.ts` mit einem Roundtrip-Test im Popup (Bild laden und wieder ausgeben).
+### M0 – Gerüst ✅
+- Repo, Submodule `vendor/Steganograph` (gepinnt auf `a12fd78`), Bun, Vite, TS,
+  `public/manifest.json` (MV3, ab 128), Icons, `_locales` de/en.
+- Popups mit Anhangsliste: Verfassen-Fenster mit **Selbsttest** (Engine plus
+  Bildverarbeitung, Lossless und Robust, Anhang bleibt unverändert),
+  Nachrichtenanzeige mit `probeAny` pro Bildanhang.
+- `imaging.ts` (OffscreenCanvas, 50-MP-Grenze, optionales Herunterskalieren).
+- `bun run package` erzeugt das XPI.
+- **Geprüft:** Typecheck, `bun run test` (7/7), Build ohne `eval`/Inline-Skripte,
+  Selbsttest im Browser (Chromium) 10/10.
+- **Noch nicht geprüft:** Laden in einem echten Thunderbird (hier nicht
+  installiert) sowie die Mail-API-Aufrufe und die Gecko-spezifische Bildverarbeitung.
+  → Erste Aufgabe vor M1.
 
 ### M1 – Verstecken (MVP)
 - Kontextmenü `compose_attachments` → Popup → `encode()` (nur **Lossless**) →

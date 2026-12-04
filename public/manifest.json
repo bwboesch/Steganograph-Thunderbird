@@ -5,11 +5,11 @@
   "version": "0.1.0",
   "default_locale": "de",
   "author": "Bernhard Boesch",
-  "homepage_url": "https://github.com/bwboesch/Steganograph",
+  "homepage_url": "https://github.com/bwboesch/Steganograph-Thunderbird",
 
   "browser_specific_settings": {
     "gecko": {
-      "id": "steganograph@REPLACE-ME",
+      "id": "steganograph@bwboesch.github.io",
       "strict_min_version": "128.0"
     }
   },
@@ -34,7 +34,9 @@
   },
 
   "icons": {
+    "16": "icons/icon-16.png",
     "32": "icons/icon-32.png",
-    "64": "icons/icon-64.png"
+    "64": "icons/icon-64.png",
+    "128": "icons/icon-128.png"
   }
 }

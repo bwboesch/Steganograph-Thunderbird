@@ -75,7 +75,7 @@ Den `File` für `updateAttachment` baut man so:
 
 ## Manifest-Entwurf
 
-Siehe [`../manifest.example.json`](../manifest.example.json). Kernpunkte:
+Siehe [`../public/manifest.json`](../public/manifest.json). Kernpunkte:
 
 ```jsonc
 {

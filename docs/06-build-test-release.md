@@ -12,7 +12,7 @@ bun run build        # → dist/ (manifest.json, background.js, compose/, displa
 bun run package      # → steganograph-thunderbird-<version>.xpi
 ```
 
-Skizze für `package.json`:
+Skizze für `package.json` (umgesetzt ist eine Variante mit `scripts/package.ts` statt `zip` im Skript):
 
 ```jsonc
 {

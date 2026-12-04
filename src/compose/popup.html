@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Steganograph</title>
+    <link rel="stylesheet" href="../shared/popup.css" />
+  </head>
+  <body>
+    <h1>Steganograph</h1>
+    <p class="lead">
+      M0-Gerüst: Bildanhänge dieser Mail. Der Selbsttest versteckt eine Testnachricht in einer
+      Kopie und liest sie wieder aus. Der Anhang selbst bleibt unverändert.
+    </p>
+    <ul id="attachments" class="attachments"></ul>
+    <p id="status" class="status" role="status"></p>
+    <p id="footer" class="footer"></p>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>

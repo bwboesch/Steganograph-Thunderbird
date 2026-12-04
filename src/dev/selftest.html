@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Steganograph Selbsttest</title>
+    <link rel="stylesheet" href="../shared/popup.css" />
+  </head>
+  <body>
+    <!-- Dev only (bun run dev → /dev/selftest.html). Not part of the extension
+         build: runs the M0 self-test on a generated image in a plain browser,
+         so the imaging pipeline can be checked in Firefox/Gecko without
+         Thunderbird. Pick a file to test a real photo instead. -->
+    <h1>Selbsttest (Entwicklung)</h1>
+    <p class="lead">Generiertes 1024×768-Testbild, oder eine eigene Datei wählen.</p>
+    <p><input id="file" type="file" accept="image/*" /></p>
+    <div id="out"></div>
+    <script type="module" src="./selftest.ts"></script>
+  </body>
+</html>

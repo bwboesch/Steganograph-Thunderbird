@@ -4,6 +4,13 @@ Thunderbird-MailExtension (MV3, ab Thunderbird 128 ESR), die die Engine der PWA
 `../Steganograph` nutzt. Erst die Doku in `docs/` lesen. `docs/07-roadmap.md` sagt,
 wo das Projekt steht.
 
+## Befehle
+
+`bun run test` · `bun run typecheck` · `bun run build` · `bun run package` (→ .xpi) ·
+`bun run dev` (→ http://localhost:5180/dev/selftest.html). Klonen mit
+`--recurse-submodules`; Engine-Update: `git -C vendor/Steganograph pull` und dann den
+Submodule-Pointer committen.
+
 ## Regeln
 
 - **Toolchain: Bun** (kein Node auf der Maschine), TypeScript, Vite.

@@ -1,0 +1,8 @@
+{
+  "extName": { "message": "Steganograph" },
+  "extDescription": {
+    "message": "Hides text messages invisibly — optionally encrypted — inside image attachments and reveals them again. Works fully offline."
+  },
+  "composeActionTitle": { "message": "Steganograph – hide a message" },
+  "displayActionTitle": { "message": "Steganograph – reveal a hidden message" }
+}

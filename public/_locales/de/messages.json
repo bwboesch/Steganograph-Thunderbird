@@ -1,0 +1,8 @@
+{
+  "extName": { "message": "Steganograph" },
+  "extDescription": {
+    "message": "Versteckt Textnachrichten unsichtbar und optional verschlüsselt in Bildanhängen und liest sie wieder aus. Läuft komplett offline."
+  },
+  "composeActionTitle": { "message": "Steganograph – Nachricht verstecken" },
+  "displayActionTitle": { "message": "Steganograph – versteckte Nachricht auslesen" }
+}
