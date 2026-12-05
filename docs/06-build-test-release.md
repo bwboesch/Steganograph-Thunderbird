@@ -89,6 +89,24 @@ Mails per „Als Entwurf speichern“ und Kopieren landen ohne Versand in Ordner
 | OpenPGP-verschlüsselte Mail mit Bild | Verhalten dokumentieren |
 | Inline-Bild (eingefügt in HTML-Mail) | Verhalten dokumentieren (siehe offene Fragen) |
 
+## Release auf GitHub (automatisch)
+
+`.github/workflows/build.yml` testet und baut bei jedem Push. Bei einem **Tag**
+`vX.Y.Z` veröffentlicht er zusätzlich ein GitHub-Release mit dem `.xpi`, dem
+Quell-ZIP (inklusive Engine-Submodule) und den `SHA256SUMS`:
+
+```bash
+# 1. Version in public/manifest.json UND package.json erhöhen, committen
+git tag -a v0.2.0 -m "v0.2.0 – …"
+git push origin main v0.2.0
+```
+
+- Der Tag muss zur Manifest-Version passen, sonst bricht der Lauf ab.
+- 0.x-Versionen und Versionen mit `-` (z. B. `1.0.0-rc1`) werden als Vorabversion markiert.
+- Gibt es das Release schon, werden nur seine Dateien ersetzt.
+- Lokal liefert `bun run release-assets` dieselben Dateien in `release/`.
+- `bun run smoke` läuft **nicht** in CI (dort gibt es kein Thunderbird). Vor dem Taggen lokal ausführen.
+
 ## Release auf addons.thunderbird.net (ATN)
 
 1. Konto auf <https://addons.thunderbird.net> anlegen. Das macht der Entwickler selbst.

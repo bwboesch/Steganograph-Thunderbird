@@ -8,6 +8,8 @@ wo das Projekt steht.
 
 `bun run test` · `bun run typecheck` · `bun run build` · `bun run package` (→ .xpi) ·
 `bun run dev` (→ http://localhost:5180/dev/selftest.html) · `bun run smoke`
+· `bun run release-assets` (→ release/). Ein Release entsteht durch Push eines Tags `vX.Y.Z`
+(siehe docs/06).
 (headless Thunderbird mit Wegwerf-Profil; vor jedem Commit, der Mail-APIs berührt). Klonen mit
 `--recurse-submodules`; Engine-Update: `git -C vendor/Steganograph pull` und dann den
 Submodule-Pointer committen.

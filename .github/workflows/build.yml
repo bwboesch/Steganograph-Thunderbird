@@ -1,0 +1,102 @@
+name: Build & Release
+
+# Every push / PR: test, type-check, build the .xpi and keep it as a workflow
+# artifact. Pushing a tag vX.Y.Z additionally publishes a GitHub release with
+# the .xpi, the full source zip (incl. engine submodule) and SHA256SUMS.
+#   git tag -a v0.2.0 -m "…" && git push origin v0.2.0
+# The tag must match "version" in public/manifest.json, or the run fails.
+# 0.x versions are marked as pre-release.
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout (with engine submodule)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.4
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Unit tests
+        run: bun run test
+
+      - name: Type-check
+        run: bun run typecheck
+
+      - name: Build release assets
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            bun run release-assets --tag "$GITHUB_REF_NAME"
+          else
+            bun run release-assets
+          fi
+
+      - name: Upload assets as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: steganograph-thunderbird
+          path: release/
+
+  release:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download assets
+        uses: actions/download-artifact@v4
+        with:
+          name: steganograph-thunderbird
+          path: release
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          VERSION="${TAG#v}"
+          PRERELEASE=""
+          [[ "$VERSION" == 0.* || "$VERSION" == *-* ]] && PRERELEASE="--prerelease"
+
+          {
+            echo "### Installation"
+            echo "1. \`steganograph-thunderbird-${VERSION}.xpi\` herunterladen."
+            echo "2. Thunderbird: ☰ → **Add-ons und Themes** → Zahnrad → **Add-on aus Datei installieren…** → die \`.xpi\` wählen."
+            echo
+            echo "Nicht von addons.thunderbird.net signiert; Thunderbird installiert unsignierte Add-ons standardmäßig trotzdem. Voraussetzung: Thunderbird 128 oder neuer."
+            echo
+            echo "\`-src.zip\` enthält den vollständigen Quellcode **inklusive** Engine-Submodule (die GitHub-Archive enthalten es nicht). Bauen: \`bun install && bun run build\`."
+            echo
+            echo "SHA-256:"
+            echo '```'
+            cat release/SHA256SUMS
+            echo '```'
+          } > notes.md
+
+          if gh release view "$TAG" --repo "$REPO" >/dev/null 2>&1; then
+            # Release already exists (e.g. created by hand): refresh its files only.
+            gh release upload "$TAG" release/* --repo "$REPO" --clobber
+          else
+            gh release create "$TAG" release/* --repo "$REPO" $PRERELEASE \
+              --title "$TAG" --notes-file notes.md --generate-notes
+          fi
